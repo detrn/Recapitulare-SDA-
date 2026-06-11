@@ -2,7 +2,7 @@
 
 Conține aproximativ toată materia necesară promovării la examenul de Structuri de Date și Algoritmi din cadrul Universității „Dunărea de Jos" din Galați.
 
-În repo pot fi găsite algoritmii fundamentali implementați, probleme rezolvate și teme de laborator.
+În repo pot fi găsiți algoritmii fundamentali implementați, probleme rezolvate și teme de laborator.
 
 ## Cerințe
 
