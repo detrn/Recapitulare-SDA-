@@ -1,0 +1,66 @@
+#include <stdlib.h>
+#include <stdio.h>
+#define NODURI_MAX 15 
+#define INF 9999
+#define MUCHII_MAX 225
+typedef struct muchie{
+  int x,y, cost;
+}muchie;
+int graf[5][5] = {
+  {0, 2, 0, 6, 0},
+  {2, 0, 3, 8, 5},
+  {0, 3, 0, 0, 7},
+  {6, 8, 0, 0, 9},
+  {0, 5, 7, 9, 0}
+};
+muchie muchii[MUCHII_MAX];
+int index_muchii=0;
+//struct de muchii pentru a fi mai usor sa tinem cont de cicluri 
+void faMuchii(int nr_noduri){
+  for(int i = 0 ; i  < nr_noduri; i++){
+    for(int j = 0 ;j < i ; j++){
+      if(graf[i][j]){
+        muchie aux; aux.x=i;aux.y=j;aux.cost=graf[i][j];
+        muchii[index_muchii++]=aux;
+      }
+    }
+  }
+}
+int vizitat[NODURI_MAX]={0};
+//avem nevoie de o functie care sa returneze muchia minima 
+//pentru a evita ciclurile : x trebuie sa fie vizitat, iar y nu 
+muchie muchieMinima(){
+  int mini = INF;
+  muchie aux;
+  for(int i = 0 ;  i<index_muchii;i++){
+    if(((vizitat[muchii[i].x] && !vizitat[muchii[i].y]) ||(!vizitat[muchii[i].x] && vizitat[muchii[i].y] )) && mini > muchii[i].cost) {
+      aux=muchii[i];
+      mini=muchii[i].cost;
+    }
+  }
+  return aux;
+
+}
+//prim porneste din nodul sursa si alege muchia de cost minim 
+//se adauga costul muchiei la costul total 
+//acum din nodul respectiv se pot cauta de asemenea muchii cu cost minim 
+//repetam pana la n-1 muchii 
+void prim(int nr_noduri){
+  vizitat[0]=1;
+  faMuchii(nr_noduri);
+  int nr_muchii=0,cost_total=0;
+  for(int i = 0 ; i < nr_noduri && nr_muchii < nr_noduri-1; i++){
+      muchie muc = muchieMinima();
+      int x=muc.x,y=muc.y, cost=muc.cost;
+      cost_total+=cost;
+      if(vizitat[x]) vizitat[y]=1; 
+      else vizitat[x]=1;
+      nr_muchii++;
+  }
+  printf("%d ", cost_total);
+}
+
+int main(){
+  prim(5);
+  return 0;
+}

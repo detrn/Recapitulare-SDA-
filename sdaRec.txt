@@ -1,0 +1,81 @@
+C1: 
+-Stiva 
+-Coada: cu una sau doua santinele si simpla + dublu inlantuita
+*Inserari, parcurgeri, adaugari de elemente (cu structura de nod)
+-Arbori (lista adiacenta, etc)
+*Parcurgerea grafurilor:
+-preordine varf, subarbore stang, sub. drept (dfs)
+-inordine st, vf, dr 
+-postordine st,dr,vf 
+*Arbori oarecare:
+-preordine: dfs simplu 
+-postordine: dfs, dar afisam nodul abia atunci cand nu mai are copiii si apoi urcam (deci mai intai frunzele si apoi parintii)
+*Arbore binar huffman (algoritm)
+**Prblm: sortare topologica, lista circulara, parcurgeri recursive arbori (cu noduri) 
+
+C2:
+-backtracking iterativ si recursiv 
+**Prblm: n-queens, knights tour 
+
+C3:
+-metoda greedy (definitie)
+-Algoritmii Kruskall (O(ElogE), E=nr muchii) si Prim (O(v^2)) de tip greedy -> algoritmi pentru gasirea unui arbore partial de cost minimcom
+**Prblm: problema spectacolelor, algoritmii
+
+C4:
+-BST O(vf+muchii)
+-DFS O(vf+muchii)
+-Cicluri hamiltoniene (DFS pe graf)
+-cicluri si lanturi euleriene (toate nodurile au grade pare poate fi o conditie mai buna)
+-algoritmul lui Hierholzer (ciclu eulerian) O(muchii) --nu e greedy, deoarece aici aleg prima muchie mereu, nu neaparat determianta de vreo valoare (optimizare)
+**Prblm: dfs, tps, hierholzer, problema barfei
+
+C5:
+-Roy-Floyd (trei foruri) O(n^3) (programare dinamica)
+-Dijkstra O(v^2) (greedy)
+**Prblm: implementare algoritmi 
+
+C6:
+-arbori binari completi (aia cu st si dr)
+-reprezentarea unui tablou ca arbore binar complet (construirea) O(n)
+-se folosesc exclusiv tablouri aici in curs 
+-min heap, max heap, proprietatea de heap, heapify O(logn)
+-inserare, stergere 
+-heapsort O(nlogn)
+**Prblm: construirea arborilor binari completi, reprezentare, heapsort, max heap, heapify 
+
+C7:
+-drum critic intr un graf de activitati (eveniment, activitate)
+-ford fulkerson greedy, dfs, O(n*fluxul_maxim)
+**Prblm: programarea ford fulkerson 
+
+C8: 
+-divide et impera imparte problema in subprobleme, le rezolva recursiv si combina rezultatele (mai mereu o singura functie sau foloseste functii ajutatoare)
+-binary search O(logn)
+-binary insertion sort O(nlogn)
+-quicksort O(nlogn)
+-mergesort O(nlogn)
+-insertion sort O(n^2)
+**Prblm: sortarile si cautarea
+
+C9:
+-programare dinamica: probleme de optimizare (minim, maxim, etc)
+|
+->subprobleme care se suprapun, deci memoram rezultatele ca sa nu le recalculam 
+|
+->bottom up, top down
+**Prblm: in cate moduri putem plati o suma cu bancnote de diferite denominatii (pp infinite), cea mai mare valoare c unodurile ce formeaza un triunghi (in curs),
+subsir crescator de lungime maxima, ruscacul continuu 
+
+C10:
+-branch and bound (upper bound, lower bound)
+**Prblm: problema discreta a rucsacului modificand lower si upper bound intre ele sau implementandu le pe amandoua 
+
+C11:
+-elemente de combinatorica: generare prin backtracking si iterativa (codul lui gray)
+**Prblm: codul lui gray si generari
+
+C12:
+-bubblesort O(n^2)
+-counting sort O(n+k), unde k este valoarea maxima din tablou
+-selection sort O(n^2)
